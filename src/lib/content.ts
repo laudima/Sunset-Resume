@@ -516,6 +516,34 @@ export const gallery: GalleryItem[] = [
 export const timeline: TimelineEntry[] = [
   {
     year: "2026",
+    month: "December",
+    title: "Senate of the Republic (Senado de la República)",
+    role: "Invited Speaker",
+    description: "Talk: \"The Legacy of Grace Hopper: History and Future of Women in Programming\".",
+  },
+  {
+    year: "2026",
+    month: "December",
+    title: "CaDis 2026 - Workshop on Causal Discovery, INAOE",
+    role: "Presenter",
+    description: "Presented \"Diagnosing Causal Reasoning Failures in Large Language Models: Implications for LLM-Assisted Causal Discovery\" at INAOE, Puebla.",
+  },
+  {
+    year: "2026",
+    month: "December",
+    title: "Springer Publication - CCIS vol. 3261",
+    role: "Author",
+    description: "\"Diagnosing Causal Reasoning Failures in Large Language Models: Implications for LLM-Assisted Causal Discovery\", with Enrique F. Soto Astorga. Published in the CaDis 2026 proceedings (Springer, Communications in Computer and Information Science). Proposes a methodology to locate LLM errors across the levels of the Ladder of Causation using the CLadder benchmark.",
+  },
+  {
+    year: "2026",
+    month: "November",
+    title: "3rd Symposium on Philosophy of Computing - UNAM",
+    role: "Presenter",
+    description: "Presented \"The Limits of Open Models\" at the National Biodiversity Pavilion (UNAM), in a symposium with a keynote by Giuseppe Primiero (University of Milan).",
+  },
+  {
+    year: "2026",
     month: "August",
     title: "Cornell, Maryland, Max Planck Pre-doctoral Research School",
     role: "Participant",
@@ -524,9 +552,9 @@ export const timeline: TimelineEntry[] = [
   {
     year: "2026",
     month: "April",
-    title: "2nd Symposium on Philosophy of Law - UNAM",
+    title: "2nd Symposium on Philosophy of Law, Ethics and Aesthetics - Faculty of Law Graduate Division, UNAM",
     role: "Panelist",
-    description: "Presented a panel on philosophy of computing, discussing the incomputability of law, responsibility in technological design, digital rights, intellectual property, and computational identity. Argued that computational artifacts are and must remain tools, not epistemic authorities, and that privacy and transparency in data handling are essential to recognizing our own behaviors and mitigating the biases technology amplifies. Panel with Sara Rangel, Miguel Andrade, Lucía Aumann, and Axel Rodríguez.",
+    description: "Dialogue panel \"Philosophy of Computing\" (Mesa de Diálogo: Filosofía de la Computación), discussing the incomputability of law, responsibility in technological design, digital rights, intellectual property, and computational identity. Argued that computational artifacts are and must remain tools, not epistemic authorities, and that privacy and transparency in data handling are essential to recognizing our own behaviors and mitigating the biases technology amplifies. Panel with Sara Rangel, Miguel Andrade, Lucía Aumann, and Axel Rodríguez.",
   },
   {
     year: "2025",
