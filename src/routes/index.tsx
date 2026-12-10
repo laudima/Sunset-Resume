@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { profile, projects } from "@/lib/content";
-import { CursorTrail } from "@/components/cursor-trail";
+import { useState } from "react";
+import { GameOfLife } from "@/components/game-of-life";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,12 +28,13 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const featured = projects.slice(0, 3);
+  const [showSunset, setShowSunset] = useState(false);
 
   return (
     <>
       <section className="sunset-glow relative overflow-hidden">
-        <CursorTrail />
-        <div className="mx-auto max-w-6xl px-6 pt-28 pb-32 md:pt-40 md:pb-44">
+        <GameOfLife />
+        <div className="relative mx-auto max-w-6xl px-6 pt-28 pb-32 md:pt-40 md:pb-44">
           <div className="grid items-center gap-12 md:grid-cols-[1.4fr_1fr]">
             <div>
               <p className="text-muted-foreground text-sm tracking-wide">
@@ -61,14 +63,24 @@ function Index() {
             </div>
             <div className="relative mx-auto aspect-square w-64 sm:w-72 md:w-80 lg:w-96">
               <div className="pointer-events-none absolute -inset-6 -z-10 rounded-full bg-gradient-to-tr from-sunset/25 via-transparent to-transparent blur-xl" />
-              <div className="h-full w-full overflow-hidden rounded-full border border-border bg-card shadow-lg shadow-black/10 ring-1 ring-black/5 transition-transform duration-500 hover:-translate-y-1">
+              <button
+                type="button"
+                onClick={() => setShowSunset((v) => !v)}
+                aria-pressed={showSunset}
+                aria-label="Switch portrait"
+                className="relative block h-full w-full cursor-pointer overflow-hidden rounded-full border border-border bg-card shadow-lg shadow-black/10 ring-1 ring-black/5 transition-transform duration-500 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunset"
+              >
                 <img
                   src="/portrait.jpeg"
                   alt="Portrait of Laura Dimayuga"
-                  className="h-full w-full object-cover"
-                  loading="lazy"
+                  className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${showSunset ? "opacity-0" : "opacity-100"}`}
                 />
-              </div>
+                <img
+                  src="/portrait-sunset.jpeg"
+                  alt="Portrait of Laura Dimayuga in warm sunset light"
+                  className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${showSunset ? "opacity-100" : "opacity-0"}`}
+                />
+              </button>
             </div>
           </div>
         </div>
