@@ -1,0 +1,405 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Packages:
+\usepackage[
+    ignoreheadfoot, % set margins without considering header and footer
+    top=1.6 cm, % seperation between body and page edge from the top
+    bottom=1.6 cm, % seperation between body and page edge from the bottom
+    left=2 cm, % seperation between body and page edge from the left
+    right=2 cm, % seperation between body and page edge from the right
+    footskip=1.0 cm, % seperation between body and footer
+    % showframe % for debugging 
+]{geometry} % for adjusting page geometry
+\usepackage{titlesec} % for customizing section titles
+\usepackage{tabularx} % for making tables with fixed width columns
+\usepackage{array} % tabularx requires this
+\usepackage[dvipsnames]{xcolor} % for coloring text
+\definecolor{primaryColor}{RGB}{0, 79, 144} % define primary color
+\usepackage{enumitem} % for customizing lists
+\usepackage{fontawesome5} % for using icons
+\usepackage{amsmath} % for math
+\usepackage[
+    pdftitle={CV Laura Itzel Rodríguez Dimayuga},
+    pdfauthor={Laura Itzel Rodríguez Dimayuga},
+    pdfcreator={LaTeX with RenderCV},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref} % for links, metadata and bookmarks
+\usepackage[pscoord]{eso-pic} % for floating text on the page
+\usepackage{calc} % for calculating lengths
+\usepackage{bookmark} % for bookmarks
+\usepackage{lastpage} % for getting the total number of pages
+\usepackage{changepage} % for one column entries (adjustwidth environment)
+\usepackage{paracol} % for two and three column entries
+\usepackage{ifthen} % for conditional statements
+\usepackage{needspace} % for avoiding page brake right after the section title
+\usepackage{iftex} % check if engine is pdflatex, xetex or luatex
+
+% Ensure that generate pdf is machine readable/ATS parsable:
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    % \usepackage[T1]{fontenc} % this breaks sb2nov
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+
+
+% Some settings:
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt} % remove space before adjustwidth environment
+\pagestyle{empty} % no header or footer
+\setcounter{secnumdepth}{0} % no section numbering
+\setlength{\parindent}{0pt} % no indentation
+\setlength{\topskip}{0pt} % no top skip
+\setlength{\columnsep}{0cm} % set column seperation
+\makeatletter
+\let\ps@customFooterStyle\ps@plain % Copy the plain style to customFooterStyle
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{\small Laura Itzel Rodríguez Dimayuga - Página \thepage{} de \pageref*{LastPage}}
+}{}{} % replace number by desired string
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    % left space:
+    -1pt
+}{
+    % top space:
+    0.3 cm
+}{
+    % bottom space:
+    0.2 cm
+} % section title spacing
+
+\renewcommand\labelitemi{$\circ$} % custom bullet points
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0.4 cm + 10pt
+    ]
+}{
+    \end{itemize}
+} % new environment for highlights
+
+\newenvironment{highlightsforbulletentries}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=10pt
+    ]
+}{
+    \end{itemize}
+} % new environment for highlights for bullet entries
+
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0.2 cm + 0.00001 cm
+    }{
+        0.2 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+} % new environment for one column entries
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+} % new environment for two column entries
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+} % new environment for the header
+
+\newcommand{\placelastupdatedtext}{% \placetextbox{<horizontal pos>}{<vertical pos>}{<stuff>}
+  \AddToShipoutPictureFG*{% Add <stuff> to current page foreground
+    \put(
+        \LenToUnit{\paperwidth-2 cm-0.2 cm+0.05cm},
+        \LenToUnit{\paperheight-1.0 cm}
+    ){\vtop{{\null}\makebox[0pt][c]{
+        \small\color{gray}\textit{Octubre 2026}\hspace{\widthof{Actualizado en octubre 2026}}
+    }}}%
+  }%
+}%
+
+% save the original href command in a new command:
+\let\hrefWithoutArrow\href
+
+% new command for external links:
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
+
+    \placelastupdatedtext
+    \begin{header}
+        \textbf{\fontsize{24 pt}{24 pt}\selectfont Laura Itzel Rodríguez Dimayuga}
+
+        \vspace{0.3 cm}
+
+        \normalsize
+        \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm} Ciudad de México}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{mailto: laudima@ciencias.unam.mx}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}laudima@ciencias.unam.mx}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{tel:+52 777 476 1814}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13cm}+52 777 476 1814}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{https://linkedin.com/in/laudima}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{https://github.com/laudima}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{https://www.laudima.page/}{\color{black}{\footnotesize\faGlobe}\hspace*{0.13cm}laudima.page}}%
+        
+    \end{header}
+    \vspace{0.3 cm - 0.3 cm}
+
+    \section{Perfil Profesional}
+        \begin{onecolentry}
+            Egresada de Ciencias de la Computación en la UNAM. Actualmente diseño y despliego agentes de IA y flujos de automatización para empresas: integro múltiples modelos de lenguaje (OpenAI, Claude, DeepSeek, Mistral) con herramientas de gestión para automatizar procesos de punta a punta. Me interesa aplicar la IA de forma responsable para generar impacto medible en operaciones a gran escala.
+        \end{onecolentry}
+
+    \section{Experiencia Laboral}
+    
+    \begin{twocolentry}{
+    \textit{Jun 2026 – Actualidad}}
+        \textbf{Consultora de IA} \\
+        \textit{Open Technology}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \textit{Herramientas: Claude (API), K-Means Clustering, Python,  Web Development}
+        \begin{itemize}
+            \item Responsable técnica del proyecto en el area de Retail para integrar IA en el proceso de reportes ejecutivos del área de inventario, con datos de Tableau. 
+            \item Segmenté SKUs con K-Means para identificar patrones de rotación y apoyar el diagnóstico de inventario sin movimiento (sobrecompra, fin de temporada, quiebre en otras tiendas).
+        \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.2 cm}
+    \begin{twocolentry}{
+    \textit{Jun 2026 – Sep 2026}}
+        \textbf{Ingeniera de IA} \\
+        \textit{Renaissance AI}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \textit{Herramientas: OpenAI, Claude, DeepSeek, Airtable, Zoho Projects, Gamma, LangGraph, LangChain, POstgreSQL}
+        \begin{itemize}
+            \item Fundé una pequeña consultoría de IA para empresas, con un enfoque en la automatización de procesos de negocio y la integración de múltiples modelos de lenguaje
+            \item Lideré el diseño técnico y la entrega de un sistema de captación y asignación (\textit{matchmaking}) de clientes impulsado por IA para nuestro cliente principal, una consultora educativa, incluyendo una arquitectura de datos híbrida centrada en la privacidad y un agente de IA de asignación
+            \item Construí y comercialicé productos basados en IA: un sistema de automatización de propuestas comerciales, un bot de atención al cliente integrado con CRM y un generador de presentaciones y propuestas
+        \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.2 cm}
+    \begin{twocolentry}{
+    \textit{Dic 2025 – Jun 2026}}
+        \textbf{Ingeniera de Calidad de Software} \\
+        \textit{Teradata}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \textit{Herramientas: Playwright, GitHub Actions, AWS Bedrock, Jira, Jenkins, Python, Docker, Kubernetes, Grafana, Linux (Ubuntu, Debian)}
+        \begin{itemize}
+            \item Probé y validé la plataforma AI Studio, incluyendo los \textit{embeddings} para la base de datos vectorial y ModelOps Studio para el despliegue y monitoreo de modelos
+            \item Diseñé e implementé un sistema multiagente de IA para automatizar el ciclo de vida de pruebas de QA, orquestando agentes especializados en todo el pipeline
+            \item Reduje las pruebas manuales de un mes a una semana al incorporar automatización con IA en las etapas de especificación, ejecución y seguimiento de incidencias
+        \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.2 cm}
+    \begin{twocolentry}{
+    \textit{Sep 2023 – Dic 2025}}
+        \textbf{Ingeniera DevOps de Software (Becaria)} \\
+        \textit{Teradata}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \textit{Herramientas: Kubernetes, OpenStack, Python, Go, Docker, Jenkins, Linux (Ubuntu, Debian)}
+        \begin{itemize}
+            \item Migré pipelines de CI/CD de GitLab a GitHub Actions para mejorar la automatización
+            \item Desarrollé más de 500 pruebas automatizadas en tres proyectos para reporte de errores y aseguramiento de calidad. Integrando pipelines de CI/CD de Jenkins. 
+            \item Mejoré la observabilidad de sistemas distribuidos en producción ampliando la cobertura de monitoreo y alertas (DataDog) en AWS y Google Cloud
+            \item Implementé frameworks de pruebas multiplataforma (Playwright, Selenium, WebDriver IO) y contribuí correcciones a herramientas de código abierto
+        \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.2 cm}
+    \begin{twocolentry}{
+    \textit{Ago 2023 – Sep 2023}}
+        \textbf{Desarrolladora Web} \\
+        \textit{One Connection}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+            \item Automaticé el sistema de recursos humanos para centros de atención telefónica con una aplicación web desplegada en AWS
+            \item Desarrollé modelos de predicción para identificar el canal de comunicación y los días de cobranza óptimos
+            \item Implementé analítica de respuesta de usuarios para determinar las estrategias de contacto más efectivas
+        \end{itemize}
+    \end{onecolentry}
+
+    \section{Educación}
+        \begin{twocolentry}{
+        \textit{Ago 2021 – Jun 2026}}
+            \textbf{Licenciatura en Ciencias de la Computación}
+
+            \textit{Universidad Nacional Autónoma de México (UNAM)}
+        \end{twocolentry}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Promedio: 9.4/10
+                \item \href{https://philcomp.org/group/}{Integrante del Grupo de Investigación en Filosofía de la Computación desde 2024}
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+        \begin{twocolentry}{
+        \textit{Ago 2026}}
+            \textbf{Escuela de Investigación Predoctoral en Ciencias de la Computación} \\
+            \textit{Cornell – Maryland – Max Planck, Saarbrücken, Alemania}
+        \end{twocolentry}
+
+        \vspace{0.2 cm}
+        \begin{twocolentry}{
+        \textit{Oct 2025}}
+            \textbf{Harvard Aspire Leaders Program} \\
+            \textit{Aspire Institute – Harvard Business School}
+        \end{twocolentry}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Seleccionada entre 9,362 finalistas de más de 45,000 postulantes a nivel mundial
+            \end{highlights}
+        \end{onecolentry}
+
+    \section{Premios y Logros}
+
+    \begin{twocolentry}{
+    \textit{Abr 2024}}
+        \textbf{ICPC World Finals – Mención Honorífica} \\
+        \textit{Luxor, Egipto}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Representé a México en la final mundial; top 2\% de más de 50,000 participantes de 3,406 universidades
+        \end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.2 cm}
+    \begin{twocolentry}{
+    \textit{Mar 2023}}
+        \textbf{ICPC Regional Latinoamérica – 3er lugar nacional}
+    \end{twocolentry}
+
+    \vspace{0.2 cm}
+    \begin{twocolentry}{
+    \textit{Abr 2025}}
+        \textbf{1er lugar, Hackathon del Geometric Intelligence Workshop} \\
+        \textit{Instituto de Matemáticas UNAM \& UC Santa Barbara}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Red neuronal de grafos para predecir diagnósticos de TDAH en mujeres con datos médicos limitados
+        \end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.2 cm}
+    \begin{twocolentry}{
+    \textit{2015 – 2025}}
+        \textbf{Becaria de Fundación BBVA}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Top 50 nacional en la Olimpiada del Conocimiento Infantil; beca de más de \$15,000 USD durante 10 años
+        \end{highlights}
+    \end{onecolentry}
+
+    \section{Liderazgo y Docencia}
+
+    \vspace{0.2 cm}
+    \begin{twocolentry}{
+    \textit{Ago 2025 – Dic 2025}}
+        \textbf{Ayudante de Teoría de la Computación} \\
+        \textit{Facultad de Ciencias, UNAM}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Apoyé al profesor Enrique Francisco Soto Astorga en el grupo 7088 (40 estudiantes) 
+            \item Di clases a los estudiantes en lenguajes formales, autómatas, gramáticas libres de contexto, computabilidad y máquinas de Turing
+            \item Brindé apoyo en tareas, preparación para exámenes y ejercicios
+        \end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.2 cm}
+    \begin{twocolentry}{
+    \textit{2018 – Actualidad}}
+        \textbf{Entrenadora de Olimpiada de Matemáticas}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Más de 300 estudiantes entrenados; líder del equipo estatal femenil, ganador del mejor equipo en cuatro ocasiones
+        \end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.2 cm}
+    \begin{twocolentry}{
+    \textit{Ago 2023 – Actualidad}}
+        \textbf{Fundadora, Doors – Grupo Estudiantil}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Organicé tres conferencias para más de 100 estudiantes sobre código abierto, prácticas profesionales, mujeres en STEM y salud mental
+        \end{highlights}
+    \end{onecolentry}
+
+    \section{Habilidades Técnicas}
+        \begin{onecolentry}
+            \textbf{IA y automatización:} Agentes de IA y sistemas multiagente, OpenAI, Claude, DeepSeek, AWS Bedrock, bases de datos vectoriales, integraciones con CRM, Airtable, Zoho
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{onecolentry}
+            \textbf{Lenguajes:} Python, Java, JavaScript, C++, Go, Rust, Lean
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{onecolentry}
+            \textbf{DevOps y nube:} Docker, Kubernetes, Jenkins, GitHub Actions, AWS, Google Cloud, OpenStack, DataDog, Grafana, Linux, PostgreSQL
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{onecolentry}
+            \textbf{Idiomas:} Español (nativo), Inglés (B2), Alemán (A2)
+        \end{onecolentry}
+
+
+\end{document}
