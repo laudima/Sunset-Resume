@@ -1,32 +1,27 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { profile } from "@/lib/content";
+import { useContent } from "@/lib/localized-content";
+import { uiStrings, useT } from "@/lib/ui-strings";
 import { sendContactMessage } from "@/lib/contact";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact — Laura Dimayuga" },
-      {
-        name: "description",
-        content:
-          "Get in touch with Laura Dimayuga for projects, collaborations, or just to say hello.",
-      },
-      {
-        property: "og:title",
-        content: "Contact — Laura Dimayuga",
-      },
-      {
-        property: "og:description",
-        content:
-          "Get in touch with Laura Dimayuga for projects, collaborations, or just to say hello.",
-      },
-    ],
-  }),
+  head: ({ match }) => {
+    const t = uiStrings[match.context.lang].contact;
+    return {
+      meta: [
+        { title: t.metaTitle },
+        { name: "description", content: t.metaDescription },
+        { property: "og:title", content: t.metaTitle },
+        { property: "og:description", content: t.metaDescription },
+      ],
+    };
+  },
   component: ContactPage,
 });
 
 function ContactPage() {
+  const { profile } = useContent();
+  const t = useT().contact;
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -48,7 +43,7 @@ function ContactPage() {
       await sendContactMessage({ data });
       setSent(true);
     } catch {
-      setError("Something went wrong sending your message. Please try again or email me directly.");
+      setError(t.error);
     } finally {
       setSending(false);
     }
@@ -57,13 +52,12 @@ function ContactPage() {
   return (
     <div className="mx-auto max-w-5xl px-6 pt-24 pb-28">
       <header className="max-w-2xl">
-        <p className="text-sm text-sunset">Contact</p>
+        <p className="text-sm text-sunset">{t.eyebrow}</p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight text-foreground md:text-5xl">
-          Let's talk
+          {t.title}
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-          For projects, collaborations, or a quiet hello — I read everything and
-          reply within a couple of days.
+          {t.intro}
         </p>
       </header>
 
@@ -71,7 +65,7 @@ function ContactPage() {
         <aside className="space-y-8">
           <div>
             <p className="text-xs uppercase tracking-widest text-muted-foreground">
-              Email
+              {t.email}
             </p>
             <a
               href={`mailto:${profile.email}`}
@@ -82,13 +76,13 @@ function ContactPage() {
           </div>
           <div>
             <p className="text-xs uppercase tracking-widest text-muted-foreground">
-              Based in
+              {t.basedIn}
             </p>
             <p className="mt-2 text-sm text-foreground">{profile.location}</p>
           </div>
           <div>
             <p className="text-xs uppercase tracking-widest text-muted-foreground">
-              Elsewhere
+              {t.elsewhere}
             </p>
             <ul className="mt-2 space-y-1.5 text-sm">
               {[
@@ -127,10 +121,10 @@ function ContactPage() {
                 </svg>
               </div>
               <h2 className="mt-5 font-display text-xl font-semibold text-foreground">
-                Message sent
+                {t.sentTitle}
               </h2>
               <p className="mt-2 max-w-xs text-sm text-muted-foreground">
-                Thanks for reaching out. I'll get back to you shortly.
+                {t.sentBody}
               </p>
             </div>
           ) : (
@@ -139,31 +133,31 @@ function ContactPage() {
               className="rounded-2xl border border-border bg-card p-7 md:p-8"
             >
               <div className="grid gap-5 md:grid-cols-2">
-                <Field label="Name" name="name" placeholder="Your name" />
+                <Field label={t.name} name="name" placeholder={t.namePlaceholder} />
                 <Field
-                  label="Email"
+                  label={t.email}
                   name="email"
                   type="email"
-                  placeholder="you@example.com"
+                  placeholder={t.emailPlaceholder}
                 />
               </div>
               <div className="mt-5">
                 <Field
-                  label="Subject"
+                  label={t.subject}
                   name="subject"
-                  placeholder="What's this about?"
+                  placeholder={t.subjectPlaceholder}
                 />
               </div>
               <div className="mt-5">
                 <label className="text-sm font-medium text-foreground">
-                  Message
+                  {t.message}
                 </label>
                 <textarea
                   name="message"
                   required
                   rows={5}
                   maxLength={5000}
-                  placeholder="Tell me a little about your project…"
+                  placeholder={t.messagePlaceholder}
                   className="border-input bg-background focus:ring-sunset mt-2 block w-full resize-none rounded-lg border px-3.5 py-2.5 text-sm text-foreground outline-none transition focus:ring-2"
                 />
               </div>
@@ -175,7 +169,7 @@ function ContactPage() {
                 disabled={sending}
                 className="bg-primary text-primary-foreground hover:bg-primary/90 mt-6 inline-flex w-full items-center justify-center rounded-full px-6 py-3 text-sm font-medium transition-colors disabled:opacity-60 md:w-auto"
               >
-                {sending ? "Sending…" : "Send message"}
+                {sending ? t.sending : t.send}
               </button>
             </form>
           )}
