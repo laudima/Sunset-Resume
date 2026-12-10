@@ -43,6 +43,7 @@ export type TimelineEntry = {
   title: string;
   role: string;
   description: string;
+  link?: string;
 };
 
 export type GalleryItem = {
@@ -132,6 +133,15 @@ export const experience: CvEntry[] = [
     stack: ["Python", "DuckDB", "LLM Agents", "OpenAI", "Cloudflare Workers", "GitHub Actions"],
   },
   {
+    period: "Jun 2026 — Sep 2026",
+    role: "AI Consultant",
+    org: "Grupo Neoma",
+    location: "Mexico City",
+    description:
+      "Designed and led development of AI agent workflows for business process automation, integrating multiple LLM providers (OpenAI, Claude, DeepSeek). Delivered end-to-end automated operational workflows for five client businesses, and led the design and delivery of an AI-powered client intake and matchmaking system for an educational consulting firm, with a privacy-first hybrid data architecture and an AI matchmaking agent. Built and sold a business proposal automation system, a customer service bot with CRM integration, and a presentation/proposal generation system.",
+    stack: ["OpenAI", "Claude", "DeepSeek", "Airtable", "Zoho Projects", "Gamma", "CRM Integrations"],
+  },
+  {
     period: "2024 — Present",
     role: "Research Member",
     org: "Philosophy of Computing Research Group, UNAM Institute of Philosophical Research",
@@ -142,16 +152,7 @@ export const experience: CvEntry[] = [
     link: "https://philcomp.org/group/",
   },
   {
-    period: "2026",
-    role: "CTO & Co-Founder",
-    org: "Renaissance",
-    location: "Mexico City",
-    description:
-      "Designed AI agent workflows using OpenAI, Claude, and DeepSeek. Sold and delivered business-automation proposals, including customer service bots with CRM integration.",
-    stack: ["OpenAI", "Claude", "DeepSeek", "Agent Workflows", "n8n"],
-  },
-  {
-    period: "Dec 2025 — Aug 2026",
+    period: "Dec 2025 — Jun 2026",
     role: "Software Quality & AI Engineer",
     org: "Teradata",
     location: "Remote",
@@ -529,6 +530,7 @@ export const timeline: TimelineEntry[] = [
     title: "Senate of the Republic (Senado de la República)",
     role: "Invited Speaker",
     description: "Talk: \"The Legacy of Grace Hopper: History and Future of Women in Programming\".",
+    link: "https://x.com/senadomexicano/status/2130496941104722257",
   },
   {
     year: "2026",

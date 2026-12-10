@@ -175,6 +175,16 @@ function CvPage() {
                   <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
                     {entry.description}
                   </p>
+                  {entry.link && (
+                    <a
+                      href={entry.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sunset mt-2 inline-block text-sm transition-opacity hover:opacity-70"
+                    >
+                      View announcement ↗
+                    </a>
+                  )}
                 </div>
               </li>
             );

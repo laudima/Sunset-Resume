@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796872336.58077 "/Users/laudima/Repositorios/Sunset Resume/resume/resume.tex" "resume.pdf" "resume" 1796872336.93593 0
+["pdflatex"] 1796873727.0445 "resume.tex" "resume.pdf" "resume" 1796873727.40756 0
   "/Users/laudima/Library/texlive/2026basic/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1787870558 379029 3a9a03063b37165f27d106e820d1f250 ""
   "/Users/laudima/Library/texmf/fonts/enc/dvips/fontawesome5/fa5brands0.enc" 1622837620 2920 d63721872b8c77041b88e51b8f7c291d ""
   "/Users/laudima/Library/texmf/fonts/enc/dvips/fontawesome5/fa5free1.enc" 1622837620 3042 0e2b14b9be7d01075a4c4591d5d1781b ""
@@ -36,7 +36,6 @@
   "/Users/laudima/Library/texmf/tex/latex/tools/array.sty" 1780258940 17611 1fdd60d12fed6aebd140f4d060571642 ""
   "/Users/laudima/Library/texmf/tex/latex/tools/calc.sty" 1780258940 10374 6789dee941e798d7dec57bf0589f67f6 ""
   "/Users/laudima/Library/texmf/tex/latex/tools/tabularx.sty" 1780258940 7243 98a9e0737a56460d15d6b41be1ecc3b8 ""
-  "/Users/laudima/Repositorios/Sunset Resume/resume/resume.tex" 1796872335.89653 36208 1f7ef899e6380302f1c12f2c1950e003 ""
   "/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc" 1202520719 2840 216e6e45ad352e2456e1149f28885bee ""
   "/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc" 1202520719 2327 9d6df24f9c4f7368395224341a95523a ""
   "/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc" 1254269338 3031 6c4d3515bf7115d8518af1c9ab97ca44 ""
@@ -117,8 +116,8 @@
   "/usr/local/texlive/2026basic/texmf-dist/web2c/texmf.cnf" 1770478701 43630 e9fa012910491fe5ae08a72c3c2997a7 ""
   "/usr/local/texlive/2026basic/texmf-var/web2c/pdftex/pdflatex.fmt" 1772405612 2966183 588a2f29d0aaf280e3a142a37c2dd621 ""
   "/usr/local/texlive/2026basic/texmf.cnf" 1772405582 628 bbc09d6d38872d53c11bb48dc9b14e88 ""
-  "resume.aux" 1796872336.89244 6382 c065acccb595f02f6f7724244634176b "pdflatex"
-  "resume.tex" 1796872335.89653 36208 1f7ef899e6380302f1c12f2c1950e003 ""
+  "resume.aux" 1796873727.35827 6382 0cfe7a192ee88a7396ffbec90a6fcffe "pdflatex"
+  "resume.tex" 1796873726.46434 40782 5ed8ce68e0d30cf9cd324fb48dd18ec2 ""
   (generated)
   "resume.aux"
   "resume.log"
