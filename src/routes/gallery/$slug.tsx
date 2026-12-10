@@ -54,6 +54,19 @@ function GalleryDetailPage() {
         />
       </div>
 
+      {item.pdf && (
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a
+            href={item.pdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center rounded-full border border-sunset/40 px-4 py-2 text-sm text-sunset transition-colors hover:bg-sunset/10"
+          >
+            Ver presentación (PDF) →
+          </a>
+        </div>
+      )}
+
       <div className="mt-10 space-y-5">
         {item.body.map((paragraph, i) => {
           const isHeading =
@@ -96,6 +109,17 @@ function GalleryDetailPage() {
           );
         })}
       </div>
+
+      {item.pdf && (
+        <div className="mt-12 overflow-hidden rounded-2xl border border-border bg-card">
+          <iframe
+            src={`${item.pdf}#view=FitH`}
+            title={item.title}
+            loading="lazy"
+            className="aspect-[16/9] w-full"
+          />
+        </div>
+      )}
 
       {item.photos && item.photos.length > 0 && (
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
