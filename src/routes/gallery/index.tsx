@@ -1,44 +1,35 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { gallery } from "@/lib/content";
+import { useContent } from "@/lib/localized-content";
+import { uiStrings, useT } from "@/lib/ui-strings";
 
 export const Route = createFileRoute("/gallery/")({
-  head: () => ({
-    meta: [
-      { title: "Gallery — Laura Dimayuga" },
-      {
-        name: "description",
-        content:
-          "Photos from conferences, hackathons, and awards — Laura Dimayuga.",
-      },
-      {
-        property: "og:title",
-        content: "Gallery — Laura Dimayuga",
-      },
-      {
-        property: "og:description",
-        content:
-          "Photos from conferences, hackathons, and awards.",
-      },
-      {
-        property: "og:image",
-        content: "/gallery/mirzakhani.jpg",
-      },
-    ],
-  }),
+  head: ({ match }) => {
+    const t = uiStrings[match.context.lang].gallery;
+    return {
+      meta: [
+        { title: t.metaTitle },
+        { name: "description", content: t.metaDescription },
+        { property: "og:title", content: t.metaTitle },
+        { property: "og:description", content: t.ogDescription },
+        { property: "og:image", content: "/gallery/mirzakhani.jpg" },
+      ],
+    };
+  },
   component: GalleryPage,
 });
 
 function GalleryPage() {
+  const { gallery } = useContent();
+  const t = useT().gallery;
   return (
     <div className="mx-auto max-w-6xl px-6 pt-24 pb-28">
       <header className="max-w-2xl">
-        <p className="text-sm text-sunset">Gallery</p>
+        <p className="text-sm text-sunset">{t.eyebrow}</p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight text-foreground md:text-5xl">
-          Conferences & awards
+          {t.title}
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-          Moments from conferences, competitions, and hackathons along the
-          way.
+          {t.intro}
         </p>
       </header>
 
@@ -66,7 +57,7 @@ function GalleryPage() {
                 {item.year}
               </p>
               <span className="mt-3 inline-block text-sm text-sunset opacity-0 transition-opacity group-hover:opacity-100">
-                Read more →
+                {t.readMore}
               </span>
             </div>
           </Link>
