@@ -123,6 +123,15 @@ export const posts: Post[] = [];
 
 export const experience: CvEntry[] = [
   {
+    period: "Aug 2026 — Present",
+    role: "AI Consultant",
+    org: "Grupo Salinas (Elektra)",
+    location: "Mexico City",
+    description:
+      "Lead developer of the Inventory X-Ray, an executive dashboard with AI agents for Elektra's retail KPIs: inventory by status and location, product life cycle (Pre-LD, LD, Discontinued), reserves, alerts and discount recommendations. Built the weekly data pipeline (Python, DuckDB) over 6 GB of Tableau exports, an LLM assistant with 20 parameterized SQL tools, and a rules-based recommendation engine; deployed on Cloudflare Workers with GitHub Actions CI.",
+    stack: ["Python", "DuckDB", "LLM Agents", "OpenAI", "Cloudflare Workers", "GitHub Actions"],
+  },
+  {
     period: "2024 — Present",
     role: "Research Member",
     org: "Philosophy of Computing Research Group, UNAM Institute of Philosophical Research",
