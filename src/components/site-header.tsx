@@ -1,17 +1,21 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useTheme } from "@/hooks/use-theme";
-
-const NAV: { to: string; label: string }[] = [
-  { to: "/", label: "Home" },
-  { to: "/projects", label: "Projects" },
-  { to: "/gallery", label: "Gallery" },
-  { to: "/cv", label: "CV" },
-  { to: "/contact", label: "Contact" },
-];
+import { useLang, useSetLang } from "@/lib/i18n";
+import { useT } from "@/lib/ui-strings";
 
 export function SiteHeader() {
   const { theme, toggle } = useTheme();
+  const t = useT();
+  const lang = useLang();
+  const setLang = useSetLang();
+  const NAV: { to: string; label: string }[] = [
+    { to: "/", label: t.nav.home },
+    { to: "/projects", label: t.nav.projects },
+    { to: "/gallery", label: t.nav.gallery },
+    { to: "/cv", label: t.nav.cv },
+    { to: "/contact", label: t.nav.contact },
+  ];
   const [open, setOpen] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
@@ -56,8 +60,20 @@ export function SiteHeader() {
         <div className="flex items-center gap-3">
           <button
             type="button"
+            onClick={() => setLang(lang === "es" ? "en" : "es")}
+            aria-label={t.header.switchLanguage}
+            title={t.header.switchLanguage}
+            className="inline-flex h-9 items-center gap-1 rounded-full border border-border px-3 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <span className={lang === "es" ? "text-foreground" : ""}>ES</span>
+            <span aria-hidden="true">/</span>
+            <span className={lang === "en" ? "text-foreground" : ""}>EN</span>
+          </button>
+
+          <button
+            type="button"
             onClick={toggle}
-            aria-label="Toggle theme"
+            aria-label={t.header.toggleTheme}
             className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:text-foreground"
           >
             {theme === "dark" ? <SunIcon /> : <MoonIcon />}
@@ -66,10 +82,10 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
-            aria-label="Toggle menu"
+            aria-label={t.header.toggleMenu}
             className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:text-foreground md:hidden"
           >
-            <span className="sr-only">Menu</span>
+            <span className="sr-only">{t.header.menu}</span>
             {open ? <CloseIcon /> : <MenuIcon />}
           </button>
         </div>

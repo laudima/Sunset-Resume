@@ -55,6 +55,7 @@ export type GalleryItem = {
   year: string;
   body: string[];
   photos?: { src: string; alt: string }[];
+  pdf?: string;
 };
 
 export const projects: Project[] = [
@@ -262,6 +263,23 @@ export const gallery: GalleryItem[] = [
     body: [
       "Founded a student organization connecting students to academic and professional opportunities across science, art, technology, and design.",
       "We organized workshops, mentorship programs, and networking events to help students explore their interests and build meaningful connections.",
+    ],
+  },
+  {
+    slug: "creando-y-conectando-a-la-comunidad",
+    src: "/gallery/creando-y-conectando-a-la-comunidad.jpg",
+    alt: "Portada de la presentación Computación: conectando a la comunidad",
+    title: "Computación: conectando a la comunidad",
+    caption:
+      "Presentación de Doors sobre qué es la computación, las comunidades y el open source",
+    year: "2026",
+    pdf: "/presentations/creando-y-conectando-a-la-comunidad.pdf",
+    body: [
+      "Una charla para estudiantes que empieza con una pregunta: ¿qué es la ciencia de la computación? Recorremos sus áreas, su relación con las matemáticas, la ciencia y la ingeniería, y cómo se cruza con el arte, la filosofía y otras ciencias.",
+      "La segunda parte habla del poder de conectar. Cada persona es una nueva puerta a otros mundos, y las ideas no se piensan solas: se construyen con el entorno, la sociedad y la cultura.",
+      "@quote Conectar a personas para formar acciones más grandes.",
+      "Ahí presento la misión y visión de Doors: ser una comunidad de comunidades donde cualquiera encuentre un nicho en la intersección con el cómputo, para crear vínculos, proyectos y caminos.",
+      "Cierro con el open source como forma de democratizar oportunidades, por qué vale la pena contribuir, y la empatía como base para ampliar nuestro círculo.",
     ],
   },
   {

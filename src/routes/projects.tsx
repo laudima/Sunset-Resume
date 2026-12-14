@@ -1,40 +1,34 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { projects } from "@/lib/content";
+import { useContent } from "@/lib/localized-content";
+import { uiStrings, useT } from "@/lib/ui-strings";
 
 export const Route = createFileRoute("/projects")({
-  head: () => ({
-    meta: [
-      { title: "Projects — Laura Dimayuga" },
-      {
-        name: "description",
-        content:
-          "Selected projects across AI research, agent workflows, automation, and community-building by Laura Dimayuga.",
-      },
-      {
-        property: "og:title",
-        content: "Projects — Laura Dimayuga",
-      },
-      {
-        property: "og:description",
-        content:
-          "Selected projects across AI research, agent workflows, automation, and community-building.",
-      },
-    ],
-  }),
+  head: ({ match }) => {
+    const t = uiStrings[match.context.lang].projects;
+    return {
+      meta: [
+        { title: t.metaTitle },
+        { name: "description", content: t.metaDescription },
+        { property: "og:title", content: t.metaTitle },
+        { property: "og:description", content: t.ogDescription },
+      ],
+    };
+  },
   component: ProjectsPage,
 });
 
 function ProjectsPage() {
+  const { projects } = useContent();
+  const t = useT().projects;
   return (
     <div className="mx-auto max-w-6xl px-6 pt-24 pb-28">
       <header className="max-w-2xl">
-        <p className="text-sm text-sunset">Projects</p>
+        <p className="text-sm text-sunset">{t.eyebrow}</p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight text-foreground md:text-5xl">
-          Selected work
+          {t.title}
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-          A handful of projects across AI research, agent workflows, and
-          community-building. Each one taught me something about restraint.
+          {t.intro}
         </p>
       </header>
 
@@ -69,7 +63,7 @@ function ProjectsPage() {
                 href={p.link}
                 className="mt-6 inline-block text-sm font-medium text-sunset transition-opacity hover:opacity-70"
               >
-                View case study →
+                {t.caseStudy}
               </a>
             )}
           </article>
