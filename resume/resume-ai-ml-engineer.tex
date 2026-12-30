@@ -1,0 +1,118 @@
+% One-page resume for AI Engineer / ML Engineer roles (Wellfound).
+% Build: pdflatex resume-ai-ml-engineer.tex
+\documentclass[10pt, letterpaper]{article}
+
+\usepackage[top=1.2cm, bottom=1.0cm, left=1.5cm, right=1.5cm]{geometry}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\DisableLigatures{encoding = T1, family = *} % keeps copied/ATS text clean
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage[
+    pdftitle={Laura Itzel Rodríguez Dimayuga - AI / ML Engineer},
+    pdfauthor={Laura Itzel Rodríguez Dimayuga},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedright
+
+\titleformat{\section}{\bfseries\large\color{primaryColor}}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titlespacing{\section}{0pt}{5pt}{3pt}
+
+\setlist[itemize]{leftmargin=1.1em, topsep=1.5pt, itemsep=1pt, parsep=0pt, partopsep=0pt, label=\textbullet}
+
+% \entry{Role}{Organization}{Dates}
+\newcommand{\entry}[3]{\textbf{#1}, #2\hfill\textit{#3}\par}
+\newcommand{\gap}{\vspace{3pt}}
+
+\begin{document}
+
+\begin{center}
+    {\fontsize{21pt}{23pt}\selectfont\bfseries Laura Itzel Rodríguez Dimayuga}\par
+    \vspace{3pt}
+    {\large AI / ML Engineer}\par
+    \vspace{3pt}
+    Mexico City, Mexico \enspace|\enspace
+    \href{mailto:laudima@ciencias.unam.mx}{laudima@ciencias.unam.mx} \enspace|\enspace
+    +52 777 476 1814 \enspace|\enspace
+    \href{https://www.laudima.page/}{laudima.page} \enspace|\enspace
+    \href{https://github.com/laudima}{GitHub} \enspace|\enspace
+    \href{https://www.linkedin.com/in/laudima}{LinkedIn}
+\end{center}
+\vspace{-4pt}
+
+\section{Summary}
+AI engineer who builds LLM agents, the data pipelines behind them, and the tests that keep them reliable. Shipped a multi-agent QA system at Teradata and an LLM analytics assistant for a large retail group. Published author on LLM causal reasoning failures (Springer, 2026) and ICPC World Finalist.
+
+\section{Experience}
+
+\entry{AI Consultant}{Open Technology (client: large retail group)}{Sep 2026 – Present}
+\begin{itemize}
+    \item Lead developer of an executive dashboard with AI agents covering inventory, sales and margin.
+    \item Designed an LLM assistant that answers business questions through 20 parameterized SQL tools (JSON Schema) and read-only free-form queries.
+    \item Built the weekly Python and DuckDB pipeline over 6 GB of Tableau exports, with automated reconciliation checks against executive reports.
+    \item Developed a rules-based recommendation engine for stock transfers and discounts that shows the evidence and assumptions behind each suggestion.
+    \item Deployed on Cloudflare Workers with GitHub Actions CI; wrote the 2027 roadmap.
+\end{itemize}
+\gap
+
+\entry{AI Consultant}{Grupo Neoma}{Jun 2026 – Sep 2026}
+\begin{itemize}
+    \item Delivered LLM agent workflows (OpenAI, Claude, DeepSeek) that automated operations for five client businesses.
+    \item Led design and delivery of an AI client intake and matchmaking system for an educational consulting firm, using a privacy-first hybrid data architecture.
+    \item Built a customer service bot with CRM integration and a business proposal automation system.
+\end{itemize}
+\gap
+
+\entry{Software Quality \& AI Engineer}{Teradata}{Dec 2025 – Jul 2026}
+\begin{itemize}
+    \item Designed and built a multi-agent system (LangChain, AWS Bedrock) that turns natural-language requirements into test specs, generates and runs Playwright tests in GitHub Actions, and triages failures into Jira tickets.
+    \item Cut manual QA testing from one month to one week.
+    \item Tested Teradata's AI Studio platform: vector database embeddings, model deployment and monitoring.
+\end{itemize}
+\gap
+
+\entry{DevOps Engineering Intern}{Teradata}{Sep 2023 – Dec 2025}
+\begin{itemize}
+    \item Developed 300+ automated tests for the SQL Editor with WebdriverIO, Docker, Kubernetes and Jenkins.
+    \item Migrated CI/CD pipelines from GitLab to GitHub Actions; extended DataDog monitoring and alerting on AWS and Google Cloud.
+\end{itemize}
+
+\section{Research \& Machine Learning}
+
+\entry{\href{https://link.springer.com/chapter/10.1007/978-3-032-44866-8_12}{Diagnosing Causal Reasoning Failures in Large Language Models}}{Springer CCIS vol. 3261}{Dec 2026}
+\begin{itemize}
+    \item First author. Proposed a method to locate LLM errors across the levels of Pearl's Ladder of Causation using the CLadder benchmark; presented at the CaDis 2026 workshop.
+\end{itemize}
+\gap
+
+\entry{Graph Neural Network for ADHD Diagnosis in Women}{UNAM \& UC Santa Barbara}{Apr 2025}
+\begin{itemize}
+    \item Won 1st place in the Geometric Intelligence Workshop hackathon with a GNN (Geomstats, topological deep learning) that predicts diagnoses from limited medical data.
+\end{itemize}
+
+\section{Skills}
+\textbf{LLMs \& agents:} multi-agent systems, tool calling, LangChain, AWS Bedrock, OpenAI, Claude and DeepSeek APIs\par
+\textbf{Machine learning:} PyTorch, TensorFlow, scikit-learn, Hugging Face Transformers, NumPy, Pandas, graph neural networks, causal inference\par
+\textbf{Languages:} Python, SQL, JavaScript, Java, C++\par
+\textbf{Data \& infrastructure:} DuckDB, PostgreSQL, Docker, Kubernetes, AWS, GitHub Actions, Jenkins, Playwright, pytest
+
+\section{Education \& Awards}
+\entry{B.Sc.\ Computer Science}{Universidad Nacional Autónoma de México (UNAM)}{Expected May 2027}
+GPA 94/100. Thesis in progress on causal inference in LLMs.\par
+\gap
+\entry{CMMRS Pre-doctoral Research School}{Max Planck Institute for Software Systems, Germany}{Aug 2026}
+\entry{ICPC World Finals, Honorable Mention}{top 2\% of 50,000+ participants worldwide}{Apr 2024}
+\gap
+\textbf{Spoken languages:} Spanish (native), English (B2, C1 reading)
+
+\end{document}
